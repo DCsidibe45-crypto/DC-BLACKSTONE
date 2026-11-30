@@ -2,358 +2,405 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a12">
-<title>BLACKSTONE X | DC SIDIBE</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>BLACKSTONE X | CEO DC SIDIBE</title>
 <style>
 :root{
- --bg:#090a12;--surface:#111320;--surface2:#171a2a;
- --line:#282b40;--text:#f0f2ff;--muted:#858ba7;
- --violet:#a77bff;--cyan:#56e4f5;--green:#48e5ad;
- --red:#ff6686;--pink:#ec78ef;
+  --bg:#0b1118;--panel:#121c27;--panel2:#172432;
+  --blue:#63dff5;--gold:#f5d66f;--white:#f7fbff;
+  --muted:#91a3b5;--line:#263849;--green:#4de0a0;--red:#ff6b78;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial, sans-serif;font-weight:700}
+button,input,select{font:inherit}
+button{cursor:pointer;font-weight:800}
 .app{display:flex;min-height:100vh}
-.sidebar{width:225px;background:#0c0d17;border-right:1px solid var(--line);padding:23px 14px;display:flex;flex-direction:column;flex-shrink:0}
-.brand{font-size:22px;font-weight:800;letter-spacing:3px}
-.brand span{color:var(--violet)}
-.brand-sub{font:9px "Space Mono";color:var(--muted);letter-spacing:2px;margin-top:7px}
-.identity{margin-top:25px;padding:13px;border:1px solid #34304c;background:linear-gradient(135deg,#211b35,#111827);border-radius:10px}
-.identity small{color:var(--muted);font-size:9px;letter-spacing:1.5px}
-.identity strong{display:block;margin-top:7px;font-size:13px}
-.identity p{font-size:10px;color:var(--cyan);margin:6px 0 0}
-.group-title{font:9px "Space Mono";color:#656d8d;letter-spacing:2px;margin:30px 9px 12px}
-.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;color:var(--muted);margin:3px 0;font-size:12px}
-.nav.active{background:#211c36;border:1px solid #45356c;color:white}
-.nav i{font-style:normal;width:19px;text-align:center;color:var(--violet);font-size:16px}
-.sidebar-bottom{margin-top:auto;padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
-.sidebar-bottom small{color:var(--muted);font-size:9px}
-.backend{font:10px "Space Mono";color:var(--cyan);margin-top:8px}
-.main{flex:1;min-width:0}
-.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 23px;background:#0c0d17}
-.top-left{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:1px}
-.pulse{width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
-.top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px}
-.mode{padding:8px 10px;border:1px solid #514071;color:#c5aaff;background:#211a34;border-radius:5px;font-size:9px;letter-spacing:1px}
-.content{padding:22px;max-width:1700px;margin:auto}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}
-.hero h1{font-size:23px;letter-spacing:-.8px;margin:0 0 6px}
-.hero p{font-size:11px;color:var(--muted);margin:0}
-.hero-mark{font:10px "Space Mono";color:var(--cyan);letter-spacing:1px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
-.metric-label{font-size:9px;color:var(--muted);letter-spacing:1px}
-.metric-value{font-size:23px;font-weight:700;margin-top:12px}
-.metric-foot{font-size:9px;color:var(--muted);margin-top:7px}
-.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:13px}
-.left,.right{display:flex;flex-direction:column;gap:13px;min-width:0}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
-.panel-head strong{font-size:12px}
-.panel-head small{font:9px "Space Mono";color:var(--muted)}
-.chart-card{padding:0;overflow:hidden}
-.chart-head{padding:15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.chart-name{font-weight:700;font-size:12px}
-.chart-caption{font-size:9px;color:var(--muted);margin-top:5px}
-select{color:var(--text);background:#1b1b30;border:1px solid #393653;border-radius:6px;padding:9px;font-size:10px;max-width:155px}
-.chart-box{height:460px;background:#0c0e19}
-.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
-.chart-note{padding:10px 15px;color:var(--muted);font-size:9px;border-top:1px solid var(--line)}
-.engine-card{background:linear-gradient(135deg,#171329,#111a27);border-color:#393050}
-.engine-status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0}
-.engine-status strong{font-size:13px}
-.status-tag{font:9px "Space Mono";color:var(--pink);border:1px solid #643d68;padding:6px 8px;border-radius:4px}
-.engine-desc{color:var(--muted);font-size:10px;line-height:1.7}
-.engine-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
-.engine-item{background:#101321;border:1px solid #302c46;border-radius:6px;padding:10px}
-.engine-item small{display:block;font-size:9px;color:var(--muted)}
-.engine-item strong{display:block;font-size:10px;margin-top:6px}
-.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.platform{padding:12px;background:var(--surface2);border:1px solid var(--line);border-radius:8px}
-.platform strong{font-size:11px}
-.platform-state{font:9px "Space Mono";color:var(--red);margin-top:9px}
-.platform-note{font-size:9px;color:var(--muted);margin-top:5px}
-.risk-row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:10px}
-.risk-row:last-child{border:0}
-.risk-row span{color:var(--muted)}
-.risk-row b{font-size:10px}
-.locked{color:var(--pink)}
-.lock-btn{width:100%;border:1px solid #59436e;background:#241c32;color:#c4a6fa;border-radius:6px;padding:12px;margin-top:13px;font-size:9px;font-weight:700;letter-spacing:1px}
-.tape-empty{text-align:center;padding:23px 10px;color:var(--muted);font-size:10px;line-height:1.8}
-.tape-empty b{display:block;color:var(--violet);font-size:11px;margin-bottom:5px}
-.tape-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:10px}
-.tape-row span:last-child{color:var(--muted)}
-.footer{text-align:center;padding:22px;color:#656b86;font-size:9px;letter-spacing:1px}
-@media(max-width:1000px){
- .sidebar{width:65px;padding:20px 8px}
- .brand{font-size:0}.brand:after{content:"B";font-size:23px}
- .brand-sub,.identity,.group-title,.nav span,.sidebar-bottom{display:none}
- .nav{justify-content:center;padding:13px 4px}
- .layout{grid-template-columns:1fr}
+.sidebar{width:255px;background:#0e1721;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:8px 12px 25px;border-bottom:1px solid var(--line)}
+.brand small{color:var(--gold);letter-spacing:3px;font-size:10px}
+.brand h1{font-size:25px;margin:9px 0 4px;letter-spacing:1px}
+.brand h1 span{color:var(--blue)}
+.brand p{font-size:11px;color:var(--muted);margin:0}
+.nav-title{font-size:10px;color:var(--muted);letter-spacing:2px;margin:25px 12px 10px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin:4px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:#b8c6d3;text-align:left}
+.nav button:hover,.nav button.active{background:#172b39;color:var(--blue);border-color:#315365}
+.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.side-bottom{margin-top:auto;padding:16px 12px;border-top:1px solid var(--line)}
+.side-bottom strong{color:var(--gold)}
+.side-bottom p{font-size:11px;color:var(--muted);line-height:1.6}
+.main{min-width:0;flex:1;padding:25px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:27px}
+.top-left{display:flex;align-items:center;gap:12px}
+.topbar h2{font-size:21px;margin:0}
+.topbar p{color:var(--muted);font-size:11px;margin:6px 0 0}
+.top-actions{display:flex;gap:10px;align-items:center}
+.status{font-size:11px;color:var(--green);background:#123329;padding:9px 12px;border-radius:20px}
+.clock{font-size:12px;color:var(--muted)}
+.mobile-menu{display:none;background:var(--panel);color:var(--blue);border:1px solid var(--line);padding:9px 12px;border-radius:8px}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-heading{margin:0 0 18px;font-size:22px}
+.page-heading span{color:var(--blue)}
+.subheading{font-size:12px;color:var(--muted);margin:-9px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}
+.metric-label{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.metric-value{font-size:25px;margin:12px 0 7px}
+.metric-note{font-size:11px;color:var(--muted)}
+.blue{color:var(--blue)}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}
+.layout-two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:15px;margin-bottom:17px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.card-head h3{font-size:14px;margin:0}
+.card-head span{font-size:10px;color:var(--muted)}
+.chart-wrap{height:390px;overflow:hidden;border-radius:9px;background:#0b1118}
+.chart-wrap iframe{width:100%;height:100%;border:0}
+select,input{background:#0b141e;color:var(--white);border:1px solid var(--line);padding:10px;border-radius:8px;outline:none}
+select:focus,input:focus{border-color:var(--blue)}
+.action{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:#07131a}
+.action.gold-btn{background:var(--gold);color:#191609}
+.action.outline{background:transparent;border:1px solid var(--line);color:var(--white)}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.stack{display:grid;gap:12px}
+.info-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.info-row span:last-child{color:var(--blue);text-align:right}
+.notice{padding:13px 15px;border:1px solid #67552a;background:#292414;color:#f6dfa0;border-radius:10px;font-size:12px;line-height:1.6;margin:15px 0}
+.broker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.broker{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.broker h3{font-size:14px;margin:0 0 6px}
+.broker p{font-size:11px;color:var(--muted);margin:0}
+.tag{font-size:10px;padding:7px 9px;border-radius:20px;background:#392b18;color:var(--gold);white-space:nowrap}
+.field{display:grid;gap:8px;margin:14px 0}
+.field label{font-size:11px;color:var(--muted)}
+.field input,.field select{width:100%}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:11px}
+th{color:var(--muted);letter-spacing:1px}
+.empty{text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
+.big-number{font-size:34px;color:var(--blue);margin:10px 0}
+.footer{margin-top:28px;padding:18px 0;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.toast{position:fixed;bottom:22px;right:22px;background:#1b3040;border:1px solid var(--blue);color:white;padding:14px 18px;border-radius:10px;display:none;z-index:20;font-size:12px;max-width:320px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.layout-two{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;transition:left .2s}
+ .sidebar.open{left:0}
+ .main{padding:18px 14px}
+ .mobile-menu{display:block}
+ .topbar h2{font-size:16px}
+ .clock{display:none}
+ .broker-grid,.form-grid{grid-template-columns:1fr}
+ .chart-wrap{height:310px}
+ .footer{flex-direction:column}
 }
-@media(max-width:650px){
- .topbar{padding:0 10px;height:59px}
- .content{padding:13px 10px}
- .metrics{grid-template-columns:1fr 1fr;gap:8px}
- .metric-value{font-size:19px}
- .hero h1{font-size:19px}
- .hero-mark{font-size:8px}
- .chart-box{height:370px}
- .chart-head{align-items:flex-start;flex-direction:column}
- .platform-grid{grid-template-columns:1fr 1fr}
- .top-right{gap:6px}
-}
+@media(max-width:390px){.grid{gap:8px}.card{padding:13px}.metric-value{font-size:21px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-<aside class="sidebar">
- <div class="brand">BLACK<span>STONE</span></div>
- <div class="brand-sub">DC SIDIBE QUANT SYSTEM</div>
-
- <div class="identity">
-  <small>OWNER / SYSTEM ID</small>
-  <strong>DC SIDIBE</strong>
-  <p>BLACKSTONE X · PRIVATE ENGINE</p>
- </div>
-
- <div class="group-title">COMMAND CENTER</div>
- <div class="nav active"><i>◈</i><span>Command Overview</span></div>
- <div class="nav"><i>⌁</i><span>Market Intelligence</span></div>
- <div class="nav"><i>✧</i><span>AI Strategy Engine</span></div>
- <div class="nav"><i>▤</i><span>Trade Tape</span></div>
-
- <div class="group-title">OPERATIONS</div>
- <div class="nav"><i>◎</i><span>Broker Control</span></div>
- <div class="nav"><i>◉</i><span>Risk Architecture</span></div>
- <div class="nav"><i>⚙</i><span>System Settings</span></div>
-
- <div class="sidebar-bottom">
-  <small>BLACKSTONE API</small>
-  <div class="backend" id="apiStatus">● CONNECTING...</div>
- </div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <small>DC SIDIBE PRESENTS</small>
+    <h1>BLACKSTONE <span>X</span></h1>
+    <p>OFFICIAL QUANT TRADING TERMINAL</p>
+  </div>
+  <div class="nav-title">MAIN CONTROL</div>
+  <nav class="nav" id="navigation">
+    <button class="active" data-page="dashboard">◈ <span>Dashboard</span></button>
+    <button data-page="market">▥ <span>Market Intelligence</span></button>
+    <button data-page="strategy">✧ <span>AI Strategy Engine</span></button>
+    <button data-page="brokers">▣ <span>Broker Control</span></button>
+    <button data-page="history">◷ <span>Trade History</span></button>
+    <button data-page="risk">⬡ <span>Risk Management</span></button>
+    <button data-page="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div class="side-bottom">
+    <strong>CEO CONTROL</strong>
+    <p>DC SIDIBE EDITION<br>Execution: DISABLED<br>Broker status: NOT CONNECTED</p>
+  </div>
 </aside>
 
 <main class="main">
 <header class="topbar">
- <div class="top-left"><span class="pulse"></span><strong>DC SIDIBE / BLACKSTONE X</strong></div>
- <div class="top-right"><span id="clock">--:--:--</span><span class="mode">ENGINE STATUS · LOCKED</span></div>
+  <div class="top-left">
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+    <div>
+      <h2 id="topTitle">CEO DASHBOARD</h2>
+      <p>BLACKSTONE X / PRIVATE TRADING TERMINAL</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="clock" id="clock">--:--:--</span>
+    <span class="status">● SYSTEM ONLINE</span>
+  </div>
 </header>
 
-<div class="content">
- <div class="hero">
-  <div>
-   <h1>Command Overview</h1>
-   <p>Autonomous market intelligence and execution command center</p>
+<section class="page active" id="dashboard">
+  <h2 class="page-heading">WELCOME BACK, <span>CEO DC SIDIBE</span></h2>
+  <p class="subheading">Your trading command centre. Monitor, analyse and manage your system.</p>
+  <div class="grid">
+    <div class="card"><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value">—</div><div class="metric-note">Broker account not connected</div></div>
+    <div class="card"><div class="metric-label">TODAY'S PROFIT</div><div class="metric-value gold">—</div><div class="metric-note">No verified trading data</div></div>
+    <div class="card"><div class="metric-label">ACTIVE TRADES</div><div class="metric-value blue">0</div><div class="metric-note">No trades running</div></div>
+    <div class="card"><div class="metric-label">EXECUTION STATUS</div><div class="metric-value red">OFF</div><div class="metric-note">Trading is disabled</div></div>
   </div>
-  <div class="hero-mark">PRIVATE SYSTEM / 001</div>
- </div>
-
- <section class="metrics">
+  <div class="layout-two">
+    <div class="card">
+      <div class="card-head"><h3>MARKET CHART</h3><span>TRADINGVIEW</span></div>
+      <div class="field"><label>SELECT MARKET</label>
+        <select id="dashSymbol">
+          <option value="FX:EURUSD">EUR / USD</option>
+          <option value="FX:GBPUSD">GBP / USD</option>
+          <option value="FX:USDJPY">USD / JPY</option>
+          <option value="OANDA:XAUUSD">GOLD / USD</option>
+          <option value="BINANCE:BTCUSDT">BTC / USDT</option>
+        </select>
+      </div>
+      <div class="chart-wrap"><iframe id="dashChart" title="TradingView market chart" src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0b1118&theme=dark&style=1&timezone=Africa%2FDar_es_Salaam&withdateranges=1&hideideas=1&studies=%5B%22MASimple%40tv-basicstudies%22%2C%22RSI%40tv-basicstudies%22%5D" allowtransparency="true" scrolling="no"></iframe></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>SYSTEM OVERVIEW</h3><span>LIVE STATUS</span></div>
+      <div class="info-row"><span>Platform</span><span>BLACKSTONE X</span></div>
+      <div class="info-row"><span>Owner</span><span>DC SIDIBE</span></div>
+      <div class="info-row"><span>Market feed</span><span>TradingView</span></div>
+      <div class="info-row"><span>Broker connection</span><span class="gold">Not connected</span></div>
+      <div class="info-row"><span>Strategy engine</span><span class="gold">Not activated</span></div>
+      <div class="info-row"><span>Order execution</span><span class="red">Disabled</span></div>
+      <div class="notice">Market charts are for analysis. They do not represent a connected broker account or confirmed trading signals.</div>
+      <button class="action" onclick="showPage('market')">OPEN MARKET INTELLIGENCE →</button>
+    </div>
+  </div>
   <div class="card">
-   <div class="metric-label">ACCOUNT EQUITY</div>
-   <div class="metric-value">—</div>
-   <div class="metric-foot">Awaiting broker account data</div>
+    <div class="card-head"><h3>RECENT ACTIVITY</h3><span>TRADE RECORDS</span></div>
+    <div class="empty">No verified trades recorded yet.</div>
   </div>
+</section>
+
+<section class="page" id="market">
+  <h2 class="page-heading">MARKET <span>INTELLIGENCE</span></h2>
+  <p class="subheading">Inspect market charts and select the instrument you want to analyse.</p>
   <div class="card">
-   <div class="metric-label">REALIZED P&amp;L</div>
-   <div class="metric-value">—</div>
-   <div class="metric-foot">No verified trades recorded</div>
+    <div class="card-head"><h3>ADVANCED MARKET CHART</h3><span>TRADINGVIEW DATA</span></div>
+    <div class="field"><label>INSTRUMENT</label>
+      <select id="marketSymbol">
+        <option value="FX:EURUSD">EUR / USD</option>
+        <option value="FX:GBPUSD">GBP / USD</option>
+        <option value="FX:USDJPY">USD / JPY</option>
+        <option value="OANDA:XAUUSD">GOLD / USD</option>
+        <option value="BINANCE:BTCUSDT">BTC / USDT</option>
+      </select>
+    </div>
+    <div class="chart-wrap" style="height:500px"><iframe id="marketChart" title="Market chart" src="https://s.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=15&hidesidetoolbar=1&theme=dark&style=1&timezone=Africa%2FDar_es_Salaam&withdateranges=1&hideideas=1&studies=%5B%22MASimple%40tv-basicstudies%22%2C%22RSI%40tv-basicstudies%22%5D"></iframe></div>
   </div>
+  <div class="notice">Indicators shown on the chart are visual analysis tools. BLACKSTONE has not yet verified a live price feed from your broker.</div>
+</section>
+
+<section class="page" id="strategy">
+  <h2 class="page-heading">AI <span>STRATEGY ENGINE</span></h2>
+  <p class="subheading">Configure the analysis framework. This panel does not place orders.</p>
+  <div class="layout-two">
+    <div class="card">
+      <div class="card-head"><h3>STRATEGY CONFIGURATION</h3><span class="gold">ANALYSIS ONLY</span></div>
+      <div class="field"><label>MARKET TIMEFRAME</label>
+        <select id="timeframe"><option>1 minute</option><option selected>5 minutes</option><option>15 minutes</option><option>1 hour</option><option>4 hours</option></select>
+      </div>
+      <div class="field"><label>TREND INDICATOR</label>
+        <select id="trend"><option>EMA 20 / EMA 50</option><option>EMA 50 / EMA 200</option></select>
+      </div>
+      <div class="field"><label>MOMENTUM CONFIRMATION</label>
+        <select id="momentum"><option>RSI 14</option><option>MACD</option><option>RSI 14 + MACD</option></select>
+      </div>
+      <div class="field"><label>VOLATILITY FILTER</label>
+        <select id="volatility"><option>ATR filter</option><option>Bollinger Bands</option></select>
+      </div>
+      <button class="action" id="saveStrategy">SAVE ANALYSIS SETTINGS</button>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>ENGINE STATUS</h3><span>CONTROL PANEL</span></div>
+      <div class="big-number" id="engineStatus">STANDBY</div>
+      <p class="metric-note">No live strategy execution is active.</p>
+      <div class="info-row"><span>Trend filter</span><span id="trendValue">EMA 20 / EMA 50</span></div>
+      <div class="info-row"><span>Momentum</span><span id="momentumValue">RSI 14 + MACD</span></div>
+      <div class="info-row"><span>Volatility</span><span id="volatilityValue">ATR filter</span></div>
+      <div class="notice">Automatic strategy selection requires historical testing, live market data and validated performance. No profit is guaranteed.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="brokers">
+  <h2 class="page-heading">BROKER <span>CONTROL</span></h2>
+  <p class="subheading">Your four requested platforms. Connection is not yet configured.</p>
+  <div class="broker-grid">
+    <div class="card broker"><div><h3>POCKET OPTION</h3><p>Account: not connected</p></div><span class="tag">NOT CONNECTED</span></div>
+    <div class="card broker"><div><h3>EXPERTOPTION</h3><p>Account: not connected</p></div><span class="tag">NOT CONNECTED</span></div>
+    <div class="card broker"><div><h3>IQ OPTION</h3><p>Account: not connected</p></div><span class="tag">NOT CONNECTED</span></div>
+    <div class="card broker"><div><h3>POCKET BROKER</h3><p>Account: not connected</p></div><span class="tag">NOT CONNECTED</span></div>
+  </div>
+  <div class="notice">No broker credentials are requested here. We must verify a supported official API or integration for each platform before connecting accounts or enabling execution.</div>
+  <button class="action outline" id="brokerInfo">CHECK INTEGRATION REQUIREMENTS</button>
+</section>
+
+<section class="page" id="history">
+  <h2 class="page-heading">TRADE <span>HISTORY</span></h2>
+  <p class="subheading">A record of trades reported by a connected execution service.</p>
   <div class="card">
-   <div class="metric-label">ACTIVE POSITIONS</div>
-   <div class="metric-value">0</div>
-   <div class="metric-foot">No orders submitted</div>
+    <div class="card-head"><h3>EXECUTION LOG</h3><span>NO BROKER FEED</span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>TIME</th><th>ASSET</th><th>POSITION</th><th>ENTRY</th><th>RESULT</th></tr></thead>
+      <tbody><tr><td colspan="5" class="empty">No trades available. No broker is connected.</td></tr></tbody></table>
+    </div>
   </div>
+</section>
+
+<section class="page" id="risk">
+  <h2 class="page-heading">RISK <span>MANAGEMENT</span></h2>
+  <p class="subheading">Calculate a proposed risk amount before any future trading activity.</p>
+  <div class="layout-two">
+    <div class="card">
+      <div class="card-head"><h3>RISK CALCULATOR</h3><span>DEMO CALCULATION</span></div>
+      <div class="field"><label>ACCOUNT BALANCE (USD)</label><input type="number" id="balance" min="0" value="100"></div>
+      <div class="field"><label>RISK PER TRADE (%)</label><input type="number" id="riskPercent" min="0" max="100" step="0.1" value="1"></div>
+      <div class="field"><label>MAX DAILY LOSS (%)</label><input type="number" id="dailyLimit" min="0" max="100" step="0.5" value="3"></div>
+      <button class="action" id="calculateRisk">CALCULATE RISK</button>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>RISK SUMMARY</h3><span>CALCULATED LOCALLY</span></div>
+      <div class="metric-label">RISK AMOUNT PER TRADE</div>
+      <div class="big-number" id="riskAmount">$1.00</div>
+      <div class="info-row"><span>Daily loss limit</span><span id="dailyAmount">$3.00</span></div>
+      <div class="info-row"><span>Execution safeguard</span><span class="red">NOT CONNECTED</span></div>
+      <div class="notice">These calculations are estimates only. They do not control a broker account or guarantee that losses will stop at the displayed amount.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <h2 class="page-heading">SYSTEM <span>SETTINGS</span></h2>
+  <p class="subheading">Personalise your terminal.</p>
   <div class="card">
-   <div class="metric-label">BROKER CONNECTIONS</div>
-   <div class="metric-value" id="connectedCount">0 / 4</div>
-   <div class="metric-foot">Verified integrations only</div>
+    <div class="card-head"><h3>CEO PROFILE</h3><span>OWNER SETTINGS</span></div>
+    <div class="form-grid">
+      <div class="field"><label>OWNER / CEO</label><input value="DC SIDIBE" readonly></div>
+      <div class="field"><label>PLATFORM NAME</label><input value="BLACKSTONE X" readonly></div>
+      <div class="field"><label>INTERFACE THEME</label><input value="ICE BLUE / GOLD / WHITE" readonly></div>
+      <div class="field"><label>DEFAULT TIMEZONE</label><input value="Africa / Dar es Salaam" readonly></div>
+    </div>
+    <div class="notice">This is the official CEO interface. Broker authentication, secure account storage and trade execution have not been implemented.</div>
+    <button class="action outline" id="healthCheck">CHECK SERVER STATUS</button>
+    <p class="metric-note" id="healthResult">Server status has not been checked.</p>
   </div>
- </section>
+</section>
 
- <div class="layout">
-  <div class="left">
-   <section class="card chart-card">
-    <div class="chart-head">
-     <div>
-      <div class="chart-name">Market Intelligence / Live Chart</div>
-      <div class="chart-caption">External market feed · TradingView</div>
-     </div>
-     <select id="symbolSelect" aria-label="Market selection">
-      <option value="FX:EURUSD">EUR / USD</option>
-      <option value="OANDA:GBPUSD">GBP / USD</option>
-      <option value="OANDA:USDJPY">USD / JPY</option>
-      <option value="OANDA:XAUUSD">GOLD / USD</option>
-      <option value="BINANCE:BTCUSDT">BTC / USDT</option>
-      <option value="BINANCE:ETHUSDT">ETH / USDT</option>
-     </select>
-    </div>
-    <div class="chart-box">
-     <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget" id="tvChart"></div>
-     </div>
-    </div>
-    <div class="chart-note">TradingView chart feed. Prices and availability depend on the selected provider.</div>
-   </section>
-
-   <section class="card engine-card">
-    <div class="panel-head"><strong>AI Strategy Engine</strong><small>CORE MODULE</small></div>
-    <div class="engine-status">
-     <strong>BLACKSTONE INTELLIGENCE</strong>
-     <span class="status-tag">NOT INITIALIZED</span>
-    </div>
-    <div class="engine-desc">
-     Strategy selection and market analysis will operate after a verified data feed and tested signal engine are connected. No generated signals are presented as real trades.
-    </div>
-    <div class="engine-list">
-     <div class="engine-item"><small>STRATEGY SELECTION</small><strong>Pending validation</strong></div>
-     <div class="engine-item"><small>MARKET FILTER</small><strong>Not connected</strong></div>
-     <div class="engine-item"><small>ENTRY CONFIRMATION</small><strong>Not initialized</strong></div>
-     <div class="engine-item"><small>TRADE EXECUTION</small><strong class="locked">Locked</strong></div>
-    </div>
-   </section>
-
-   <section class="card">
-    <div class="panel-head"><strong>Broker Control</strong><small>YOUR FOUR ACCOUNTS</small></div>
-    <div class="platform-grid" id="platformGrid">
-     <div class="platform"><strong>Pocket Option</strong><div class="platform-state">● NOT CONNECTED</div><div class="platform-note">Integration pending</div></div>
-     <div class="platform"><strong>ExpertOption</strong><div class="platform-state">● NOT CONNECTED</div><div class="platform-note">Integration pending</div></div>
-     <div class="platform"><strong>IQ Option</strong><div class="platform-state">● NOT CONNECTED</div><div class="platform-note">Integration pending</div></div>
-     <div class="platform"><strong>Pocket Broker</strong><div class="platform-state">● NOT CONNECTED</div><div class="platform-note">Integration pending</div></div>
-    </div>
-   </section>
-  </div>
-
-  <div class="right">
-   <section class="card">
-    <div class="panel-head"><strong>Execution Control</strong><small class="locked">SAFETY LOCK</small></div>
-    <div class="risk-row"><span>Trading mode</span><b>Not enabled</b></div>
-    <div class="risk-row"><span>Broker authorization</span><b>Pending</b></div>
-    <div class="risk-row"><span>Risk per trade</span><b>Not configured</b></div>
-    <div class="risk-row"><span>Daily loss protection</span><b>Not configured</b></div>
-    <div class="risk-row"><span>Order validation</span><b>Not initialized</b></div>
-    <button class="lock-btn" disabled>EXECUTION DISABLED / NOT CONNECTED</button>
-   </section>
-
-   <section class="card">
-    <div class="panel-head"><strong>Risk Architecture</strong><small>PROTECTION</small></div>
-    <div class="risk-row"><span>Maximum drawdown</span><b>Not configured</b></div>
-    <div class="risk-row"><span>Consecutive loss limit</span><b>Not configured</b></div>
-    <div class="risk-row"><span>Position sizing</span><b>Not initialized</b></div>
-    <div class="risk-row"><span>Emergency stop</span><b class="locked">Not active</b></div>
-   </section>
-
-   <section class="card">
-    <div class="panel-head"><strong>Live Trade Tape</strong><small>EXECUTION RECORD</small></div>
-    <div class="tape-empty">
-     <b>NO VERIFIED TRADES</b>
-     Trade records will appear here after a connected broker confirms execution.
-    </div>
-   </section>
-
-   <section class="card">
-    <div class="panel-head"><strong>System Monitor</strong><small>HEALTH</small></div>
-    <div class="risk-row"><span>Web interface</span><b class="accent">ONLINE</b></div>
-    <div class="risk-row"><span>Backend API</span><b id="apiHealth">Checking</b></div>
-    <div class="risk-row"><span>Market feed</span><b>TradingView embed</b></div>
-    <div class="risk-row"><span>Broker execution</span><b class="locked">LOCKED</b></div>
-   </section>
-  </div>
- </div>
-</div>
-
-<div class="footer">DC SIDIBE · BLACKSTONE X · PRIVATE QUANT TRADING SYSTEM · 2026</div>
+<footer class="footer">
+  <span>BLACKSTONE X — DC SIDIBE EDITION</span>
+  <span>CEO COMMAND INTERFACE • VERSION 1.0</span>
+</footer>
 </main>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
+const pageTitles={
+ dashboard:"CEO DASHBOARD",
+ market:"MARKET INTELLIGENCE",
+ strategy:"AI STRATEGY ENGINE",
+ brokers:"BROKER CONTROL",
+ history:"TRADE HISTORY",
+ risk:"RISK MANAGEMENT",
+ settings:"SYSTEM SETTINGS"
+};
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.style.display="none",3500);
+}
+
+function showPage(page){
+ if(!pageTitles[page]) return;
+ document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(btn=>{
+   btn.classList.toggle("active",btn.dataset.page===page);
+ });
+ document.getElementById("topTitle").textContent=pageTitles[page];
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+document.getElementById("mobileMenu").addEventListener("click",()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+});
+
+function updateChart(selectId,frameId){
+ const symbol=document.getElementById(selectId).value;
+ const url="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+
+ "&interval=15&hidesidetoolbar=1&theme=dark&style=1&timezone=Africa%2FDar_es_Salaam"+
+ "&withdateranges=1&hideideas=1&studies=%5B%22MASimple%40tv-basicstudies%22%2C%22RSI%40tv-basicstudies%22%5D";
+ document.getElementById(frameId).src=url;
+}
+document.getElementById("dashSymbol").addEventListener("change",()=>updateChart("dashSymbol","dashChart"));
+document.getElementById("marketSymbol").addEventListener("change",()=>updateChart("marketSymbol","marketChart"));
+
 function updateClock(){
- document.getElementById("clock").textContent =
- new Date().toLocaleTimeString();
+ document.getElementById("clock").textContent=new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Africa/Dar_es_Salaam",hour:"2-digit",minute:"2-digit",second:"2-digit"
+ }).format(new Date());
 }
 updateClock();
 setInterval(updateClock,1000);
 
-// TradingView chart. This is a market chart, not a broker connection.
-function loadChart(symbol){
- const target=document.getElementById("tvChart");
- target.innerHTML="";
- const script=document.createElement("script");
- script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
- script.async=true;
- script.type="text/javascript";
- script.innerHTML=JSON.stringify({
-  autosize:true,
-  symbol:symbol,
-  interval:"5",
-  timezone:"Africa/Dar_es_Salaam",
-  theme:"dark",
-  style:"1",
-  locale:"en",
-  backgroundColor:"#0c0e19",
-  gridColor:"rgba(120,130,170,0.10)",
-  hide_top_toolbar:false,
-  hide_legend:false,
-  allow_symbol_change:true,
-  save_image:false,
-  calendar:false,
-  studies:["STD;RSI","STD;MACD"],
-  support_host:"https://www.tradingview.com"
- });
- target.appendChild(script);
-}
-loadChart("FX:EURUSD");
-
-document.getElementById("symbolSelect").addEventListener("change",e=>{
- loadChart(e.target.value);
+document.getElementById("saveStrategy").addEventListener("click",()=>{
+ const trend=document.getElementById("trend").value;
+ const momentum=document.getElementById("momentum").value;
+ const volatility=document.getElementById("volatility").value;
+ document.getElementById("trendValue").textContent=trend;
+ document.getElementById("momentumValue").textContent=momentum;
+ document.getElementById("volatilityValue").textContent=volatility;
+ document.getElementById("engineStatus").textContent="CONFIGURED";
+ showToast("Analysis settings updated. Execution remains disabled.");
 });
 
-// Check the real BLACKSTONE backend status.
-async function checkBackend(){
- const status=document.getElementById("apiStatus");
- const health=document.getElementById("apiHealth");
- try{
-  const response=await fetch("/api/platforms");
-  if(!response.ok) throw new Error("API unavailable");
-  const data=await response.json();
-  const platforms=data.platforms||[];
-  const connected=platforms.filter(p=>p.connection==="connected").length;
-  document.getElementById("connectedCount").textContent=connected+" / 4";
-  status.textContent="● API ONLINE";
-  status.style.color="#48e5ad";
-  health.textContent="ONLINE";
-  health.style.color="#48e5ad";
-
-  const grid=document.getElementById("platformGrid");
-  grid.innerHTML="";
-  platforms.forEach(p=>{
-   const item=document.createElement("div");
-   item.className="platform";
-   const name=document.createElement("strong");
-   name.textContent=p.name;
-   const state=document.createElement("div");
-   const isConnected=p.connection==="connected";
-   state.className="platform-state"+(isConnected?" ok":"");
-   state.textContent=isConnected?"● CONNECTED":"● NOT CONNECTED";
-   const note=document.createElement("div");
-   note.className="platform-note";
-   note.textContent=p.trading==="enabled"?"Trading enabled":"Execution disabled";
-   item.append(name,state,note);
-   grid.appendChild(item);
-  });
- }catch(error){
-  status.textContent="● API OFFLINE";
-  status.style.color="#ff6686";
-  health.textContent="OFFLINE";
-  health.style.color="#ff6686";
+document.getElementById("calculateRisk").addEventListener("click",()=>{
+ const balance=Number(document.getElementById("balance").value);
+ const risk=Number(document.getElementById("riskPercent").value);
+ const daily=Number(document.getElementById("dailyLimit").value);
+ if(!Number.isFinite(balance)||!Number.isFinite(risk)||!Number.isFinite(daily)||
+ balance<0||risk<0||risk>100||daily<0||daily>100){
+  showToast("Enter valid numbers. Percentages must be between 0 and 100.");
+  return;
  }
-}
-checkBackend();
-setInterval(checkBackend,30000);
+ document.getElementById("riskAmount").textContent="$"+(balance*risk/100).toFixed(2);
+ document.getElementById("dailyAmount").textContent="$"+(balance*daily/100).toFixed(2);
+ showToast("Risk calculation updated.");
+});
+
+document.getElementById("brokerInfo").addEventListener("click",()=>{
+ showToast("Broker API verification is required before account connection.");
+});
+
+document.getElementById("healthCheck").addEventListener("click",async()=>{
+ const result=document.getElementById("healthResult");
+ result.textContent="Checking server...";
+ try{
+  const response=await fetch("/api/health",{cache:"no-store"});
+  if(!response.ok) throw new Error("Server returned "+response.status);
+  const data=await response.json();
+  result.textContent="API status: "+(data.status||"reachable")+" | "+new Date().toLocaleTimeString();
+  showToast("BLACKSTONE API responded successfully.");
+ }catch(error){
+  result.textContent="Could not reach /api/health. Check the Render deployment.";
+  showToast("Server check failed. Check Render.");
+ }
+});
 </script>
 </body>
 </html>
