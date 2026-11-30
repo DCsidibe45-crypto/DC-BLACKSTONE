@@ -7,25 +7,19 @@ const PORT = process.env.PORT || 10000;
 app.use(cors());
 app.use(express.json());
 
+// Serve BLACKSTONE website
+app.use(express.static("public"));
+
 const platforms = [
   "Pocket Option",
   "ExpertOption",
   "IQ Option",
-  "Pocket Broker",
-  "Deriv"
+  "Pocket Broker"
 ];
-
-app.get("/", (req, res) => {
-  res.json({
-    name: "BLACKSTONE",
-    status: "online",
-    version: "1.0.0",
-    message: "Trading engine is running"
-  });
-});
 
 app.get("/api/health", (req, res) => {
   res.json({
+    name: "BLACKSTONE",
     status: "healthy",
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
